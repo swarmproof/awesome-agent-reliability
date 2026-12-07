@@ -12,7 +12,7 @@ The agent-reliability space is fragmenting fast — eval tools, sim tools, secur
 
 **Tags:** `maintained` (runnable, actively developed) · `research` (paper / dataset / spec) · `commercial` (closed, paid). See [`docs/ARCHITECTURE.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/docs/ARCHITECTURE.md) for the tagging rubric and inclusion criteria.
 
-*Last refreshed: 2026-08.*
+*Last refreshed: 2026-12.*
 
 ## Contents
 
@@ -68,6 +68,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [Opik](https://github.com/comet-ml/opik) - eval + tracing for agentic workflows; LLM-as-judge metrics, self-hostable (Comet is the paid cloud). Overlaps Phoenix. `maintained`.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - self-hostable observability + eval on OpenTelemetry; 50+ evaluators over the full agent reasoning loop (ELv2 source-available). `maintained`.
 - [promptfoo](https://github.com/promptfoo/promptfoo) - YAML/CLI eval + red-team gate teams wire into CI; the common PR-time eval harness. Also in [Security](#security). `maintained`.
+- [Hurdle](https://github.com/togethercomputer/hurdle) - compares Claude Code and Codex across repeated product tasks with trace scoring. API guards require Together's sandbox. `maintained`.
 - [agentevals](https://github.com/langchain-ai/agentevals) - open evaluators for agent trajectories; trajectory match (strict/unordered/subset/superset) + LLM-as-judge. LangGraph-ecosystem helper. `maintained`.
 - [LangWatch](https://github.com/langwatch/langwatch) - OSS-core eval + monitoring with UI-driven eval building for non-engineers (commercial cloud tier). `maintained`.
 - [LangSmith](https://www.langchain.com/langsmith) - framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
