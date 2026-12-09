@@ -33,7 +33,7 @@ const CROSS_LIST = [
 
 // Entry grammar. Name may contain any chars except `]`; URL must be http(s);
 // description must be non-empty and end with `. `tag`.`
-const ENTRY_RE = /^- \[([^\]]+)\]\((https?:\/\/[^)\s]+)\) - (.+) `([a-z]+)`\.$/;
+const ENTRY_RE = /^- \[([^\]]+)\]\((https?:\/\/[^)\s]+)\) - (.+\.) `([a-z]+)`\.$/;
 
 // In a content section every bullet must be an entry; anchor-only bullets
 // (internal navigation) are the sole exception.
