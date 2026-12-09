@@ -8,12 +8,13 @@
 
 | Dimension | What it checks | Automated? | Gate |
 |---|---|---|---|
-| **Format lint** | Entry grammar (`[name](url) — desc. \`tag\``), one tag from the closed set, TOC in sync. | Yes (custom + regex) | PR blocks |
+| **Format lint** | Entry grammar (`[name](url) - desc. \`tag\`.`), one tag from the closed set, TOC in sync. | Yes (custom + regex) | PR blocks |
 | **Dead-link check** | Every URL resolves (2xx/3xx, no auth wall). | Yes (link-checker) | PR blocks + weekly cron |
 | **awesome-lint** | Structure/format conformance to the `awesome` standard (required by `sindresorhus/awesome`). | Yes (`awesome-lint`) | PR blocks |
 | **Tag correctness** | Tag matches the rubric (ARCHITECTURE §4). | Partial (lint checks *validity*; human checks *correctness*). | Human review |
 | **Curation policy** | Real, relevant, non-redundant, sourced, honestly ordered. | No (human judgment). | Human review |
 | **Honesty/neutrality** | Own tools ranked truthfully; tone neutral (NFR-1/NFR-3). | No (maintainer). | Human review |
+| **Commit hygiene** | Incoming PR commit messages contain no AI co-author trailers. | No (maintainer). | Human review |
 
 **Principle:** automation does the *mechanical* checks so human effort is reserved for *judgment*. A PR that passes CI still faces the merit bar; a PR that fails CI never reaches a human.
 
@@ -29,7 +30,7 @@
 
 ### 2b. Scheduled — weekly cron (`schedule: cron`)
 - Full dead-link sweep over the whole repo (catches rot introduced by the outside world, not a PR).
-- Opens a `link-rot` issue listing any newly-dead links, to fix on sight (a dead link is not deferred to the monthly curation pass). Weekly cadence shrinks the worst-case rot window from ~30 days to ~7 at near-zero cost; the human curation pipeline stays monthly.
+- Opens a `link-rot` issue listing any newly-dead links, to fix on sight (a dead link is not deferred to the next editorial pass). Weekly cadence shrinks the worst-case rot window from ~30 days to ~7 at near-zero cost; full human editorial curation runs periodically.
 
 ### 2c. Local dev
 - A `make lint` / `npm run lint` that runs the same three checks so contributors catch failures before pushing.
@@ -52,12 +53,12 @@ The list is **healthy** when, on `main`:
 ## 4. Concrete scenarios (Given / When / Then)
 
 ### A — Entry passes the quality bar
-> **Given** a PR adding `- [Restate](https://github.com/restatedev/restate) — journal-based durable execution with ctx.run steps and idempotency keys. \`maintained\``
+> **Given** a PR adding `- [Restate](https://github.com/restatedev/restate) - journal-based durable execution with ctx.run steps and idempotency keys. \`maintained\`.`
 > **When** CI runs and a maintainer reviews
 > **Then** format lint passes (valid grammar, one valid tag), dead-link check passes (URL resolves), it's real/relevant/non-redundant/honest → **MERGE**.
 
 ### B — Entry fails on format
-> **Given** a PR adding `- Restate: great durable execution tool https://restate.dev` (no markdown link, no em-dash, no tag)
+> **Given** a PR adding `- Restate: great durable execution tool https://restate.dev` (no markdown link, no hyphen separator, no tag)
 > **When** CI runs
 > **Then** format lint **fails** with a message pointing to the schema (ARCHITECTURE §3) → **BLOCKED**, contributor fixes before human time is spent.
 
@@ -98,7 +99,7 @@ The list is **healthy** when, on `main`:
 
 ### J — Stale `maintained` entry
 > **Given** an entry tagged `maintained` whose repo's last commit is older than the refresh window
-> **When** the monthly staleness check runs
+> **When** the periodic staleness check runs
 > **Then** it's flagged for re-tag (`research`/archived note) or CUT — tags must stay a true promise to the reader (§4).
 
 ---

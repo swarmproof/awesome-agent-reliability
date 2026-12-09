@@ -14,7 +14,7 @@ npm run lint       # format-lint (entry grammar/tags/TOC/dupes) + awesome-lint
 npm test           # format-lint self-test against tests/fixtures/{golden,bad}.md
 ```
 
-CI (`.github/workflows/lint.yml`) runs both lints plus a lychee dead-link check over `README.md` + `docs/` on every PR/push; `link-sweep.yml` runs a monthly cron sweep that opens an issue on rot. Hosts that block non-browser clients (nsa.gov, ssrn.com) are excluded in `lychee.toml` with dated comments — verify manually at refresh time.
+CI (`.github/workflows/lint.yml`) runs both lints plus a lychee dead-link check over `README.md` + `docs/` on every PR/push; `link-sweep.yml` runs a weekly cron sweep that opens an issue on rot. Hosts that block non-browser clients (nsa.gov, ssrn.com, metr.org) are excluded in `lychee.toml` with dated comments — verify manually at full editorial refreshes.
 
 ## The rulebook: docs/ARCHITECTURE.md
 
@@ -42,7 +42,7 @@ Every content change is judged against `docs/ARCHITECTURE.md`. The essentials:
 
 **Structure:** ten sections ordered knowledge → practice, agent → substrate (the "reliability stack": test-the-agent vs harden-the-substrate). Standards = specs only; tools that implement/check standards go in Tooling (ADR-004). Entries spanning two sections are cross-listed with a one-line disambiguation, never silently duplicated (ADR-003). Keep the `## Contents` TOC in sync with sections.
 
-**On content changes:** update the `*Last refreshed: YYYY-MM.*` marker.
+**On content changes:** distinguish targeted updates from a full editorial refresh. Adding or editing entries updates only the `(targeted updates YYYY-MM)` note; only bump `Last full editorial refresh: YYYY-MM` after a full staleness sweep across all `maintained` entries and a documented `docs/RESEARCH.md` addendum.
 
 ## Supporting docs
 
@@ -52,5 +52,5 @@ Every content change is judged against `docs/ARCHITECTURE.md`. The essentials:
 
 ## Conventions
 
-- Conventional Commits (`feat:`, `fix:`, `docs:`, ...), atomic commits (most changes here are `docs:`).
+- Conventional Commits (`feat:`, `fix:`, `docs:`, ...), atomic commits (most changes here are `docs:`). Inspect incoming PR commits for AI co-author trailers before merging.
 - Tone throughout is neutral and factual — the list's authority depends on it. Name limitations, never editorialize against vendors.

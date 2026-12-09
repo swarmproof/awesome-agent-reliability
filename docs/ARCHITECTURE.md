@@ -84,7 +84,7 @@ Exactly three tags. The test for each is objective enough for a contributor to s
 | `research` | The artifact is *knowledge*: a paper, dataset, benchmark spec, or standard/guidance document. | MAST, LiveMCP-101, OWASP MCP Top 10, NSA CSI. | A benchmark with a maintained *harness* (MCPBench) → `maintained`; a benchmark that is primarily a paper/dataset → `research`. |
 | `commercial` | Closed, paid product with no meaningful OSS core. | LangSmith, Braintrust, Galileo. | Capped per section to avoid vendor sprawl. Acquired-but-still-OSS (promptfoo) stays `maintained` with an ownership note. |
 
-**Staleness handling:** a `maintained` entry that goes dormant past the refresh window is either re-tagged (`research`/archived note) or CUT at the monthly pass. Tags are a *promise to the reader* about current state — they must stay true.
+**Staleness handling:** a `maintained` entry that goes dormant past the refresh window is either re-tagged (`research`/archived note) or CUT at the next full editorial refresh. Tags are a *promise to the reader* about current state — they must stay true.
 
 ---
 
@@ -119,10 +119,11 @@ CI gate (automated, TEST-PLAN.md)
 Maintainer review (curation policy §5)
   ├─ merit bar (criteria 1,3,4,5)
   ├─ tag correctness (§4)
-  └─ honesty/neutrality (NFR-1, NFR-3)
+  ├─ honesty/neutrality (NFR-1, NFR-3)
+  └─ commit hygiene (inspect incoming commit messages for AI co-author trailers)
         │  approve
         ▼
-Merge → next monthly refresh verifies liveness
+Merge → next full editorial refresh verifies liveness (links checked weekly by CI)
 ```
 
 **PR template** (`.github/PULL_REQUEST_TEMPLATE.md`) encodes a contributor self-check:
@@ -156,7 +157,7 @@ Introduce `data/entries.yaml` (or per-section YAML) as the machine-readable sour
 This is an ADR-worthy decision (ADR-005) because it changes the contribution surface (edit YAML, not prose). Defer until entry count justifies it.
 
 ### 7b. Automated link-checking CI (do this at/near launch)
-Already low-effort and high-value — see `TEST-PLAN.md`. Runs on PR + a scheduled monthly cron.
+Already low-effort and high-value — see `TEST-PLAN.md`. Runs on PR + a scheduled weekly cron.
 
 ### 7c. Generated searchable site (later)
 From the YAML: a static site (e.g., zero-backend SSG) with **filter by section, filter by tag, full-text search, "added this month" feed**. Mirrors the sibling agent-postmortems' generated-site pattern. Zero backend, deploy from CI. This is the only place a "web app" appears, and it stays derived + static.
