@@ -178,7 +178,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [MCP-SafetyBench](https://arxiv.org/abs/2512.15163) - safety evaluation of LLMs against real-world MCP servers; bridges benchmarks and security. `research`.
 - [AgentDojo](https://github.com/ethz-spylab/agentdojo) - prompt-injection attacks + defenses on tool-using agents; 97 tasks / 629 security cases (ETH Zurich, NeurIPS 2024). Also in [Security](#security). `research`.
 - [SWE-bench](https://github.com/princeton-nlp/SWE-bench) - real GitHub bug-fixes; the coding-agent standard (Verified split saturated at the frontier). `research`.
-- [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) - Scale AI's multi-file coding benchmark (V2 public split: 642 tasks across Go/Python/JS/TS, plus `HARD-51`); complements saturated SWE-bench Verified. `research`.
+- [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) - Scale AI's multi-file coding benchmark (642 public V2 tasks across Go/Python/JS/TS, including the `HARD-51` subset); complements saturated SWE-bench Verified. `research`.
 - [Terminal-Bench](https://github.com/harbor-framework/terminal-bench) - versioned CLI tasks in Docker containers with end-state verification via Harbor (e.g., `terminal-bench@2.0`); [paper](https://arxiv.org/abs/2601.11868). `maintained`.
 - [Vending-Bench](https://arxiv.org/abs/2502.15840) - Andon Labs 365-day simulated business benchmark measuring long-horizon operational coherence and behavioral drift. `research`.
 - [GAIA](https://arxiv.org/abs/2311.12983) - general-assistant tasks across three difficulty levels (Level 3 still hard); dataset access now login-gated on HF. `research`.
