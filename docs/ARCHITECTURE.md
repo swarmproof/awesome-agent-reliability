@@ -70,7 +70,7 @@ Ten sections. Order runs knowledge → practice, agent → substrate, so a newco
 - [τ-bench](https://github.com/sierra-research/tau-bench) - LLM user-simulator + tool APIs + policy docs; introduced `pass^k` (consistency across repeats). `research`.
 ```
 
-**Enforcement:** `scripts/format-lint.mjs` (run via `npm run lint`) asserts this grammar, the closed tag set, TOC↔section sync, and duplicate-URL detection with an ADR-003 cross-list allowlist. Golden/known-bad fixtures live in `tests/fixtures/`.
+**Enforcement:** `scripts/format-lint.mjs` (run via `npm run lint`) asserts this grammar, the closed tag set, TOC↔section sync, and duplicate primary entry URL detection. Golden/known-bad fixtures live in `tests/fixtures/`.
 
 ---
 
@@ -133,7 +133,7 @@ Merge → next full editorial refresh verifies liveness (links checked weekly by
 - [ ] Not a listicle/aggregator/marketing page.
 - [ ] Not redundant with an existing entry (or I explain the distinct capability).
 - [ ] Description is honest and names any real limitation.
-- [ ] Placed in the correct section (and cross-listed with a disambiguation if it legitimately spans two).
+- [ ] Placed in the correct section, with a reference from any other relevant section.
 
 **Maintainer rejection is allowed even when CI passes** — with a one-line public reason (keeps the bar legible and the process fair).
 
@@ -173,7 +173,7 @@ From the YAML: a static site (e.g., zero-backend SSG) with **filter by section, 
 **Decision:** `maintained` · `research` · `commercial`, closed set. **Why:** three tags are learnable at a glance, self-applicable by contributors, and verifiable by CI/reviewers; they capture the axis readers most need (can I run it? is it knowledge? will it cost me?). **Alternatives rejected:** rich multi-facet tagging (language, license, stars) — higher maintenance, lower signal, invites bikeshedding. **Consequence:** extending the vocabulary requires a new ADR.
 
 ### ADR-003 — Cross-list overlapping entries, never duplicate silently
-**Decision:** an entry that legitimately spans two sections (τ-bench: Simulation + Benchmarks) appears in both **with a one-line disambiguation**; the canonical description lives once and is referenced. **Why:** readers approach from different sections; silent duplication rots (two copies drift). **Consequence:** lint checks that cross-listed entries share a canonical URL.
+**Decision:** Give each resource one canonical entry. Refer to that entry from other sections where it helps readers navigate. The format linter rejects duplicate primary entry URLs.
 
 ### ADR-004 — Separate Standards (specs) from Tooling (implementations)
 **Decision:** §9 Standards = specs only; new §10 Tooling holds implementations/quality-suites (mcp-probe). **Why:** the current README files a *tool* (mcp-probe) under *Standards*, conflating two different things and mistagging the reader's intent. **Consequence:** one relocation; README-visible section count goes from 9 → 10.
@@ -185,7 +185,7 @@ From the YAML: a static site (e.g., zero-backend SSG) with **filter by section, 
 **Decision:** Swarm Proof tools obey the identical schema, tags, and ordering rules; where a competitor is stronger, it is listed above the own tool. **Why:** the honesty is the entire product; a self-serving list is worthless. **Consequence:** this is enforced in review and is grounds for reverting a merge.
 
 ### ADR-007 — Entry grammar amended for awesome-lint conformance
-**Decision:** the link↔description separator is a plain hyphen (` - `), the trailing tag is followed by a terminal period, and the README carries no `## License` section (the LICENSE file is authoritative). **Why:** `awesome-lint` — the gate `sindresorhus/awesome` applies to submissions (TEST-PLAN scenario I) — rejects em/en-dash separators, list items not ending in punctuation, and a License section when a LICENSE file exists. The original §3 grammar could never pass the meta-list's own linter; conformance wins. **Also:** awesome-lint's `double-link` rule is disabled file-wide in the README (HTML comment at top) because ADR-003 cross-listings *require* duplicate canonical URLs; accidental duplicates are still caught by `scripts/format-lint.mjs` via an explicit cross-list allowlist. **Consequence:** §3 grammar, the PR template, CONTRIBUTING, and format-lint all encode the amended grammar; em dashes remain legal inside descriptions.
+**Decision:** the link↔description separator is a plain hyphen (` - `), the trailing tag is followed by a terminal period, and the README carries no `## License` section (the LICENSE file is authoritative). **Why:** `awesome-lint` — the gate `sindresorhus/awesome` applies to submissions (TEST-PLAN scenario I) — rejects em/en-dash separators, list items not ending in punctuation, and a License section when a LICENSE file exists. The original §3 grammar could never pass the meta-list's own linter; conformance wins. **Also:** the README retains the `double-link` exception for repeated internal links in the Contents and failure-mode index. The format linter rejects duplicate external entry URLs. **Consequence:** §3 grammar, the PR template, CONTRIBUTING, and format-lint all encode the amended grammar; em dashes remain legal inside descriptions.
 
 ### ADR-008 — Dual license: CC0 for the list, Apache-2.0 for code
 **Decision:** the root `LICENSE` is CC0-1.0 (covering the list content and all docs); `scripts/LICENSE` is Apache-2.0 (covering the lint tooling). `package.json` and `CITATION.cff` declare `CC0-1.0`. **Why:** the list is a curated collection of facts and links — a public-domain dedication fits its nature and removes the single most common `sindresorhus/awesome` review objection (they strongly prefer CC0), which matters because meta-list acceptance is a primary goal. Attribution here runs on norms (CITATION.cff, awesome-list link-back culture), not license enforcement we'd never pursue; a stale copy of a living list is self-defeating regardless. Code keeps Apache-2.0 for toolkit consistency and its patent grant. **Alternatives rejected:** all-Apache (friction at the meta-list gate for protection that's thin over a link collection); CC-BY (reintroduces the same gate friction for an attribution right we wouldn't enforce). **Consequence:** contributions to list/docs are CC0; contributions to `scripts/` are Apache-2.0 (stated in CONTRIBUTING). Relicensing was clean — the maintainer authored all shipping prose.

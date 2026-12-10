@@ -1,5 +1,5 @@
 <!-- Golden fixture: every line here MUST pass format-lint (TEST-PLAN §5).
-     One entry per tag, one cross-listed entry, inline links and provenance notes. -->
+     One entry per tag, one internal navigation link, inline links and provenance notes. -->
 
 ## Contents
 
@@ -14,4 +14,4 @@
 
 ## Section & Two
 
-- [τ-bench](https://github.com/sierra-research/tau-bench) - cross-listed per ADR-003 with a disambiguation. `research`.
+- [See benchmarks in Section One](#section-one)

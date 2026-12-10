@@ -106,7 +106,7 @@ The list is **healthy** when, on `main`:
 
 ## 5. Test data / fixtures
 
-- **Golden entries** — a small fixture file of known-good lines (one per tag, one cross-listed) that format lint must accept; used to prevent lint regressions.
+- **Golden entries** — a small fixture file of known-good lines (one per tag and an internal navigation link) that format lint must accept; used to prevent lint regressions.
 - **Known-bad entries** — fixtures for each failure class (B, C, F above) that lint must reject; a lint change that stops rejecting these fails its own test.
 - **Link allow/ignore-list** — documented list of hosts that rate-limit or block HEAD requests (checked with GET or exempted), so the dead-link check stays low-false-positive.
 
