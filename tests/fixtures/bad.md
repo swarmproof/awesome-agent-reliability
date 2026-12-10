@@ -1,4 +1,4 @@
-<!-- expect-errors: 6 -->
+<!-- expect-errors: 7 -->
 <!-- Known-bad fixture: each entry below violates one rule; format-lint MUST reject all
      (TEST-PLAN §5 / scenarios B, C-format-class, F). Expected errors:
      1. no markdown link / bare text          (grammar)
@@ -6,7 +6,8 @@
      3. missing tag                           (grammar)
      4. invalid tag `awesome`                 (tag rubric)
      5. missing terminal period after tag     (grammar)
-     6. duplicate URL not in CROSS_LIST       (ADR-003)
+     6. missing period before tag             (grammar)
+     7. duplicate URL not in CROSS_LIST       (ADR-003)
      Plus a TOC that is deliberately in sync so only entry errors fire. -->
 
 ## Contents
@@ -21,6 +22,7 @@
 - [DBOS](https://github.com/dbos-inc/dbos-transact-py) - durable execution backed by PostgreSQL.
 - [garak](https://github.com/NVIDIA/garak) - LLM vulnerability scanner. `awesome`.
 - [PyRIT](https://github.com/Azure/PyRIT) - red-team toolkit. `maintained`
+- [LangGraph](https://github.com/langchain-ai/langgraph) - missing period before tag `maintained`.
 
 ## Section Two
 

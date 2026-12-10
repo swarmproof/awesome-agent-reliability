@@ -2,7 +2,8 @@
 
 ## Ongoing
 
-- Monthly refresh: dead-link sweep, staleness check on `maintained` entries, add/cut pass. Each refresh lands as a dated `docs(refresh)` commit and updates the *Last refreshed* marker.
+- Weekly CI dead-link sweep (`link-sweep.yml`) to catch external URL rot promptly.
+- Periodic full editorial refresh: staleness check on `maintained` entries, provenance audit, and add/cut pass. Each full refresh lands as a dated `docs(refresh)` commit with a `docs/RESEARCH.md` addendum and updates the *Last full editorial refresh* marker.
 - Community PRs welcome — the quality bar and entry grammar live in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 ## Later (optional)

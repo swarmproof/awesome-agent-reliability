@@ -51,7 +51,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 | LangWatch | https://github.com/langwatch/langwatch | `maintained` | OSS-core eval + monitoring; UI-driven eval building for non-engineers. Commercial cloud tier. Tag `maintained`, note commercial cloud. | **KEEP** |
 | LangSmith | https://www.langchain.com/langsmith | `commercial` | Best-in-class framework-native trajectory eval for LangChain/LangGraph users; closed platform. Honest tag: `commercial`. Include — it's genuinely the strongest for LangGraph shops. | **KEEP** |
 | Braintrust | https://www.braintrust.dev | `commercial` | Eval + prompt-iteration platform; widely used. Include as a `commercial` option; no OSS core. | **KEEP** |
-| Galileo | https://www.galileo.ai | `commercial` | Agentic tracing + eval; enterprise. Overlaps Braintrust/LangSmith. Include one line, `commercial`. | **HOLD** — include only if it adds a distinct capability vs Braintrust; avoid a wall of look-alike commercial platforms. |
+| Galileo | https://v2docs.galileo.ai/ | `commercial` | Agentic tracing + eval; enterprise. Overlaps Braintrust/LangSmith. Include one line, `commercial`. | **HOLD** — include only if it adds a distinct capability vs Braintrust; avoid a wall of look-alike commercial platforms. |
 | Maxim AI / Future AGI / Morph | — | — | Surfaced only via their own SEO listicles; products exist but signal is marketing, not adoption. | **CUT** — insufficient independent signal this cycle. |
 
 **Section verdict:** Core OSS trio (agentevals, DeepEval, Ragas) + Phoenix + LangWatch are unambiguous KEEPs. Cap commercial entries at ~3 clearly-differentiated ones to avoid vendor sprawl.
@@ -298,3 +298,23 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 - **MCP spec** — next revision cadence; the `/specification` root link self-updates but verify.
 - **agent-postmortems** — verify it stays public (went briefly private mid-July).
 - nsa.gov / nist.gov / media.defense.gov / ssrn.com / metr.org block automated checkers (bot policy, not rot) — excluded in `lychee.toml`; verify in a browser each refresh.
+
+---
+
+## 2026-12 targeted credibility & coverage update (2026-12-09)
+
+> Note: this is a targeted credibility, provenance, and coverage update — **not** a full GitHub API staleness sweep of all `maintained` entries. The README freshness marker reflects this explicitly (`Last full editorial refresh: 2026-08; targeted updates 2026-12; links checked weekly by CI`).
+
+### Credibility & provenance fixes
+- **LiteLLM**: added inline links to the [March 2026](https://docs.litellm.ai/blog/security-townhall-updates) (PyPI `1.82.7/8`) and [October 2026](https://docs.litellm.ai/blog/security-incident-oct-21-2026) (`1.107.0` + Docker tags) supply-chain advisories, advising readers to avoid affected releases/tags.
+- **Langfuse**: added ClickHouse acquisition provenance (Jan 2026, still MIT) for consistency with promptfoo and Snyk Agent Scan.
+- **MCP & A2A**: updated governance notes to reflect that both are separate projects hosted under the Linux Foundation's Agentic AI Foundation (AAIF).
+- **OpenTelemetry GenAI**: updated maturity label from `Experimental` to OTel's formal `Development` status.
+- **Hurdle** (merged in PR #16): moved below `agentevals` and `LangWatch` per adoption-weighted ordering; Guardian + Together Sandbox boundary verified.
+- **ADR-006 honesty pass**: reordered `exactly-once` behind Temporal/Restate/DBOS in the Failure-mode index, added explicit role labels in the spend row (`LiteLLM` enforcement, `Langfuse` observability, `costbomb` stress-testing), and tightened Swarm Proof descriptions (`stampede`, `exactly-once`, `costbomb`, `agent-postmortems`) to ≤ 140 chars.
+- **Canonical URLs**: normalized 4 arXiv `/pdf/` and `/html/v1` links to `/abs/<id>` per `ARCHITECTURE.md` §3.
+
+### Coverage additions
+- **Security → Execution isolation (sandboxes):** added **E2B** (`e2b-dev/E2B`, Firecracker microVMs with configurable network access), **OpenSandbox** (`opensandbox-group/OpenSandbox`, AAIF multi-runtime Docker/Kubernetes with gVisor/Kata/Firecracker; Docker defaults to host networking unless configured), and **Daytona** (`daytonaio/daytona`, hosted v2 hardware-isolated VMs; older/self-hosted runtimes vary by class) to cover OWASP ASI05 (Unexpected Code Execution).
+- **Benchmarks:** added **SWE-bench Pro** (`scaleapi/SWE-bench_Pro-os`, 642 public V2 multi-file tasks across Go/Python/JS/TS, including the `HARD-51` subset), **Terminal-Bench** (`harbor-framework/terminal-bench`, versioned CLI/Docker datasets via Harbor such as `terminal-bench@2.0`), and **Vending-Bench** (`arxiv:2502.15840`, 365-day long-horizon operational coherence and behavioral drift).
+- **Community PRs merged prior to this pass:** **tau2-faults** (PR #14, Simulation) and **EC²-Bench** (PR #12, Benchmarks).
