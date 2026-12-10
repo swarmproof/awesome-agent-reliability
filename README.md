@@ -174,7 +174,6 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [CAR-bench](https://arxiv.org/abs/2601.22027) - `pass^k` consistency + limit-awareness (does the agent know what it can't do?); 248 tasks, AgentBeats-integrated. Early. `research`.
 - [LiveMCP-101](https://arxiv.org/abs/2508.15760) - 101 real queries needing coordinated multi-MCP-tool use; frontier models score <60%; identifies 7 failure modes. `research`.
 - [LiveMCPBench](https://icip-cas.github.io/LiveMCPBench/) - navigating a large MCP toolset; note: tasks are relatively simple (~2.7 tool calls avg). `research`.
-- [MCPBench](https://github.com/modelscope/MCPBench) - evaluates MCP servers (Web Search / DB / GAIA) on accuracy, latency, and token cost; harness dormant since Apr 2025. `research`.
 - [MCP-SafetyBench](https://arxiv.org/abs/2512.15163) - safety evaluation of LLMs against real-world MCP servers; bridges benchmarks and security. `research`.
 - [AgentDojo](https://github.com/ethz-spylab/agentdojo) - prompt-injection attacks + defenses on tool-using agents; 97 tasks / 629 security cases (ETH Zurich, NeurIPS 2024). Also in [Security](#security). `research`.
 - [SWE-bench](https://github.com/princeton-nlp/SWE-bench) - real GitHub bug-fixes; the coding-agent standard (Verified split saturated at the frontier). `research`.

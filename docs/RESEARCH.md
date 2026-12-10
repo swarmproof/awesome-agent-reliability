@@ -318,3 +318,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 - **Security → Execution isolation (sandboxes):** added **E2B** (`e2b-dev/E2B`, Firecracker microVMs with configurable network access), **OpenSandbox** (`opensandbox-group/OpenSandbox`, AAIF multi-runtime Docker/Kubernetes with gVisor/Kata/Firecracker; Docker defaults to host networking unless configured), and **Daytona** (`daytonaio/daytona`, hosted v2 hardware-isolated VMs; older/self-hosted runtimes vary by class) to cover OWASP ASI05 (Unexpected Code Execution).
 - **Benchmarks:** added **SWE-bench Pro** (`scaleapi/SWE-bench_Pro-os`, 642 public V2 multi-file tasks across Go/Python/JS/TS, including the `HARD-51` subset), **Terminal-Bench** (`harbor-framework/terminal-bench`, versioned CLI/Docker datasets via Harbor such as `terminal-bench@2.0`), and **Vending-Bench** (`arxiv:2502.15840`, 365-day long-horizon operational coherence and behavioral drift).
 - **Community PRs merged prior to this pass:** **tau2-faults** (PR #14, Simulation) and **EC²-Bench** (PR #12, Benchmarks).
+
+### Upstream submission prep
+
+- **MCPBench** moved out of the active README shortlist. The benchmark remains documented in this survey, and the public repository last recorded a push on 2025-09-03.
