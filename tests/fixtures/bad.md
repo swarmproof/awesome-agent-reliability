@@ -7,7 +7,7 @@
      4. invalid tag `awesome`                 (tag rubric)
      5. missing terminal period after tag     (grammar)
      6. missing period before tag             (grammar)
-     7. duplicate URL not in CROSS_LIST       (ADR-003)
+     7. duplicate primary entry URL       (ADR-003)
      Plus a TOC that is deliberately in sync so only entry errors fire. -->
 
 ## Contents
@@ -27,4 +27,4 @@
 ## Section Two
 
 - [Helicone](https://github.com/Helicone/helicone) - proxy-layer cost observability. `maintained`.
-- [Helicone](https://github.com/Helicone/helicone) - duplicated without an allowlist entry. `maintained`.
+- [Helicone](https://github.com/Helicone/helicone) - duplicated primary entry URL. `maintained`.

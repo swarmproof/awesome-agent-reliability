@@ -25,7 +25,7 @@ Every content change is judged against `docs/ARCHITECTURE.md`. The essentials:
 - [<name>](<canonical-url>) - <honest one-line description>. `<tag>`.
 ```
 - Plain hyphen separates link from description (awesome-lint rejects em dashes there; they're fine *inside* descriptions); period ends the description; the tag follows, then a terminal period.
-- The README disables awesome-lint's `double-link` rule (ADR-003 cross-listings need duplicate URLs); accidental dupes are caught by `scripts/format-lint.mjs` via its `CROSS_LIST` allowlist — add cross-listed URLs there.
+- The README retains the `double-link` exception for repeated internal navigation. Keep a single canonical entry per resource, enforced by `scripts/format-lint.mjs`.
 - Repo-file links in README must be absolute GitHub URLs (relative links crash the double-link rule's normalize-url call).
 - No `## License` section in the README — awesome-lint forbids it when a LICENSE file exists.
 - Description: present tense, ≤ ~140 chars, states what it is and its boundary/limitation where material. No superlatives or marketing.
@@ -40,7 +40,7 @@ Every content change is judged against `docs/ARCHITECTURE.md`. The essentials:
 
 **The honesty clause (non-negotiable, ADR-006):** the maintainer's own swarmproof tools (stampede, mockworld, mcp-probe, costbomb, exactly-once, agent-postmortems) are judged, tagged, and **ordered** identically to everything else — placed *below* stronger competitors where that's the truth (e.g., agent-postmortems after AIID/OECD/AIAAIC). Ranking an own tool above a better competitor is a policy violation and grounds for reverting a merge.
 
-**Structure:** ten sections ordered knowledge → practice, agent → substrate (the "reliability stack": test-the-agent vs harden-the-substrate). Standards = specs only; tools that implement/check standards go in Tooling (ADR-004). Entries spanning two sections are cross-listed with a one-line disambiguation, never silently duplicated (ADR-003). Keep the `## Contents` TOC in sync with sections.
+**Structure:** ten sections ordered knowledge → practice, agent → substrate (the "reliability stack": test-the-agent vs harden-the-substrate). Standards = specs only; tools that implement/check standards go in Tooling (ADR-004). Entries spanning two sections have one canonical listing and may be referenced elsewhere (ADR-003). Keep the `## Contents` TOC in sync with sections.
 
 **On content changes:** distinguish targeted updates from a full editorial refresh. Adding or editing entries updates only the `(targeted updates YYYY-MM)` note; only bump `Last full editorial refresh: YYYY-MM` after a full staleness sweep across all `maintained` entries and a documented `docs/RESEARCH.md` addendum.
 

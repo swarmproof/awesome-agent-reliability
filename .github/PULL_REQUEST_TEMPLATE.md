@@ -15,7 +15,7 @@
 - [ ] Not a listicle, aggregator, or marketing page.
 - [ ] Not redundant with an existing entry — or I explain the distinct capability below.
 - [ ] Description is honest, ≤ ~140 chars, present tense, and names any real limitation.
-- [ ] Placed in the correct section (and cross-listed with a disambiguation if it legitimately spans two — see ADR-003).
+- [ ] Placed in the correct section, with a reference from any other relevant section (ADR-003).
 
 ## Distinct capability (only if similar entries exist)
 

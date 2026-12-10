@@ -7,8 +7,7 @@
  *   1. Entry grammar: `- [name](url) - description. `tag`.`
  *   2. Tag validity: exactly one of `maintained` | `research` | `commercial`.
  *   3. TOC sync: every content `## Section` appears in `## Contents` and vice versa.
- *   4. Duplicate URLs: an entry URL may appear in at most one section, unless the
- *      pair of sections is declared in CROSS_LIST (ADR-003 cross-listings).
+ *   4. Duplicate URLs: a primary entry URL may appear only once in the README.
  *
  * Usage:  node scripts/format-lint.mjs [README.md]
  *         node scripts/format-lint.mjs --self-test   (runs against tests/fixtures)
@@ -22,14 +21,6 @@ const TAGS = new Set(['maintained', 'research', 'commercial']);
 
 // Sections that are structural, not content — exempt from entry-grammar checks.
 const NON_CONTENT_SECTIONS = new Set(['Contents', 'Contributing', 'License']);
-
-// ADR-003: entries deliberately cross-listed in two sections (same canonical URL).
-const CROSS_LIST = [
-  'https://github.com/sierra-research/tau-bench',
-  'https://github.com/sierra-research/tau2-bench',
-  'https://github.com/promptfoo/promptfoo', // Evaluation + Security
-  'https://github.com/ethz-spylab/agentdojo', // Benchmarks + Security
-];
 
 // Entry grammar. Name may contain any chars except `]`; URL must be http(s);
 // description must be non-empty and end with `. `tag`.`
@@ -115,12 +106,12 @@ export function lint(markdown, { file = 'README.md' } = {}) {
     }
   }
 
-  // 4. Duplicate URLs outside the ADR-003 allowlist.
+  // 4. Duplicate primary entry URLs.
   for (const [url, occ] of urlSections) {
-    if (occ.length > 1 && !CROSS_LIST.includes(url)) {
+    if (occ.length > 1) {
       const where = occ.map((o) => `${o.section} (line ${o.line})`).join(', ');
       errors.push(
-        `${file} duplicate entry URL ${url} in: ${where} — cross-listing requires adding it to CROSS_LIST (ADR-003)`
+        `${file} duplicate entry URL ${url} in: ${where} — keep the canonical entry in one section (ADR-003)`
       );
     }
   }
