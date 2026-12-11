@@ -4,7 +4,7 @@
 <!-- The contents and failure-mode index intentionally link to the same sections.
      format-lint rejects duplicate external entry URLs. -->
 
-> Engineering practices for testing, isolating, recovering, and hardening autonomous AI agents in production.
+> Reliability engineering for autonomous AI agents: evaluating, stress-testing, recovering, and hardening production systems.
 
 The agent-reliability space is fragmenting fast — eval tools, sim tools, security scanners, checkpointing, benchmarks — with no canonical map, and a rising tide of SEO listicles pretending to be one. This is the honest map. Entries are included on merit and omitted when weak, **including the maintainer's own tools**, which appear only where they earn it, are labeled like everything else, and are ranked below stronger alternatives where that's the truth. A self-serving awesome-list is worthless; an honest one is authority.
 
