@@ -10,7 +10,7 @@ The agent-reliability space is fragmenting fast — eval tools, sim tools, secur
 
 **Tags:** `maintained` (runnable, actively developed) · `research` (paper / dataset / spec) · `commercial` (closed, paid). See [`docs/ARCHITECTURE.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/docs/ARCHITECTURE.md) for the tagging rubric and inclusion criteria.
 
-*Last full editorial refresh: 2026-08 (targeted updates 2026-12; links checked weekly by CI).*
+*Last full editorial refresh: 2026-12. Links checked weekly by CI.*
 
 ```text
                      TEST THE AGENT                 HARDEN THE SUBSTRATE
@@ -47,7 +47,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 | ----------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | loops forever / never terminates                      | [Cost](#cost--economics), [Checkpointing](#checkpointing--recovery)    | LiteLLM (budget caps), costbomb (stress-testing), step limits in LangGraph/Temporal |
 | is vulnerable to prompt injection or tool poisoning   | [Security](#security)                                                  | Snyk Agent Scan, garak, PyRIT, LlamaFirewall, AgentDojo                             |
-| executes untrusted code or escapes its workspace      | [Security](#security), [Tooling](#tooling-mcp-quality--ops)            | E2B, OpenSandbox, Daytona, ToolHive                                                 |
+| executes untrusted code or escapes its workspace      | [Security](#security), [Tooling](#tooling-mcp-quality--ops)            | E2B, OpenSandbox, ToolHive                                                          |
 | repeats side-effects on retry (double charge / email) | [Checkpointing](#checkpointing--recovery)                              | Temporal, Restate, DBOS, exactly-once (idempotency)                                 |
 | blows up spend / denial-of-wallet                     | [Cost](#cost--economics)                                               | LiteLLM (enforcement), Langfuse (observability), costbomb (stress-testing)          |
 | completes the task but violates policy                | [Evaluation](#evaluation), [Benchmarks](#benchmarks)                   | trajectory evaluators, τ-bench (pass^k)                                             |
@@ -61,12 +61,12 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 *Papers and writing that frame what "agent reliability" even means — failure taxonomies, design principles, evaluation theory.*
 
 - [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - The canonical case for simple, composable patterns over heavy frameworks; frames reliability as an architecture choice. `research`.
-- [Writing Tools for AI Agents](https://www.anthropic.com/engineering/writing-tools-for-agents) - Argues the agent-computer (tool) interface is where reliability is won or lost. `research`.
-- [How We Built Our Multi-Agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) - Production post-mortem of multi-agent failure modes (runaway subagents, endless search) and the prompt/eval fixes. `research`.
+- [Writing Tools for AI Agents](https://www.anthropic.com/research/writing-tools-for-agents) - Argues the agent-computer (tool) interface is where reliability is won or lost. `research`.
+- [How We Built Our Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system) - Production post-mortem of multi-agent failure modes (runaway subagents, endless search) and the prompt/eval fixes. `research`.
 - [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) - Cognition's production case (from building Devin) for single-threaded, context-sharing agents over multi-agent setups. `research`.
 - [Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666) - ICML 2026; 12 reliability metrics (consistency, robustness, predictability, safety); finds reliability lags accuracy on GAIA. `research`.
 - [Why Do Multi-Agent LLM Systems Fail? (MAST)](https://arxiv.org/abs/2503.13657) - NeurIPS 2025; 14 empirical failure modes across 3 categories from 1,600+ traces / 7 frameworks. Ships a [dataset](https://huggingface.co/datasets/mcemri/MAST-Data) and [code](https://github.com/multi-agent-systems-failure-taxonomy/MAST). `research`.
-- [Taxonomy of Failure Modes in Agentic AI Systems](https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/) - Microsoft AI Red Team; security-flavored taxonomy (compromise, injection, impersonation, memory poisoning), updated with a year of red-teaming. `research`.
+- [Taxonomy of Failure Modes in Agentic AI Systems](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/Taxonomy-of-Failure-Modes-in-Agentic-AI-Systems-v2-0.pdf) - Microsoft AI Red Team’s v2 taxonomy, informed by a year of assessments of deployed agentic systems. `research`.
 - [Failure Modes in LLM Systems: A System-Level Taxonomy](https://arxiv.org/abs/2511.19933) - System-level (not just model-level) taxonomy — the right altitude for reliability engineering. `research`.
 - [Characterizing Faults in Agentic AI](https://arxiv.org/abs/2603.06847) - Types, symptoms, and root causes; fault-diagnosis oriented, useful for post-mortem writers. `research`.
 - [How Coding Agents Fail Their Users](https://arxiv.org/abs/2605.29442) - Large-scale analysis of developer-agent misalignment across 20,574 real sessions. `research`.
@@ -82,7 +82,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [agentevals](https://github.com/langchain-ai/agentevals) - Open evaluators for agent trajectories; trajectory match (strict/unordered/subset/superset) + LLM-as-judge. LangGraph-ecosystem helper. `maintained`.
 - [LangWatch](https://github.com/langwatch/langwatch) - OSS-core eval + monitoring with UI-driven eval building for non-engineers (commercial cloud tier). `maintained`.
 - [Hurdle](https://github.com/togethercomputer/hurdle) - Compares Claude Code and Codex across repeated product tasks with trace scoring; API guards require Together's sandbox. `maintained`.
-- [LangSmith](https://www.langchain.com/langsmith) - Framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
+- [LangSmith](https://www.langchain.com/langsmith/observability) - Framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
 - [Braintrust](https://www.braintrust.dev) - Eval + prompt-iteration platform; the common paid choice once teams outgrow local testing. `commercial`.
 
 For YAML-based evals in CI, see promptfoo in Security.
@@ -96,12 +96,10 @@ For YAML-based evals in CI, see promptfoo in Security.
 - [IntellAgent](https://github.com/plurai-ai/intellagent) - Builds synthetic test suites from policy graphs; simulates thousands of realistic edge-case conversations to surface hidden failures. `maintained`.
 - [tau2-faults](https://github.com/ankitgoelcmu/tau2-faults) - Injects tool faults into τ²-bench and checks replayed state against live state on airline and retail tasks. `maintained`.
 - [Strands Evals](https://github.com/strands-agents/evals) - Agent eval SDK with adaptive simulated users (ActorSimulator) + deterministic fault injection (ChaosPlugin: timeouts, corruption). Early. `maintained`.
-- [stampede](https://github.com/swarmproof/stampede) - Simulates realistic and adversarial agent populations against MCP servers or APIs (agents→system); early-stage. `maintained`.
-- [mockworld](https://github.com/swarmproof/mockworld) - High-fidelity fake services (Stripe/Gmail/exchange) as instant MCP servers for safe agent testing. `maintained`.
 
 For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benchmarks.
 
-**Choosing one:** IntellAgent for synthetic policy-graph user conversations; τ-bench/τ²-bench (or tau2-faults) for standardized multi-turn benchmarks; Strands Evals for fault injection in Python; stampede for agent-population load against APIs/MCP; mockworld for safe fake services.
+**Choosing one:** IntellAgent for synthetic policy-graph user conversations; τ-bench/τ²-bench (or tau2-faults) for standardized multi-turn benchmarks; Strands Evals for fault injection in Python.
 
 ## Security
 
@@ -127,9 +125,8 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 - [E2B](https://github.com/e2b-dev/E2B) - Firecracker microVMs isolating kernel and filesystem with configurable network access; OSS + managed cloud. `maintained`.
 - [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) - Linux Foundation AAIF multi-runtime sandbox (Docker/Kubernetes: gVisor, Kata, Firecracker); Docker defaults to host networking unless configured. `maintained`.
-- [Daytona](https://github.com/daytonaio/daytona) - Stateful code sandboxes; hosted v2 uses hardware-isolated VMs, while older/self-hosted runtimes vary by class. `maintained`.
 
-**Choosing one:** garak or PyRIT for pre-ship red-teaming; LlamaFirewall, NeMo Guardrails, or Guardrails AI for per-app runtime filtering; ContextForge or Agent Governance Toolkit for a centralized policy gateway; E2B for Firecracker microVMs, OpenSandbox for self-hosted multi-runtime isolation (configure network mode), or Daytona for hosted v2 VM workspaces; AgentDojo to benchmark injection robustness.
+**Choosing one:** garak or PyRIT for pre-ship red-teaming; LlamaFirewall, NeMo Guardrails, or Guardrails AI for per-app runtime filtering; ContextForge or Agent Governance Toolkit for a centralized policy gateway; E2B for Firecracker microVMs or OpenSandbox for self-hosted isolation (configure the runtime and network mode); AgentDojo to benchmark injection robustness.
 
 ## Checkpointing & recovery
 
@@ -142,7 +139,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [Vercel Workflow DevKit](https://github.com/vercel/workflow) - TypeScript SDK for durable, crash-safe agents with suspend/resume state; Apache-2.0, runs on any Node host. `maintained`.
 - [DBOS](https://github.com/dbos-inc/dbos-transact-py) - Durable execution backed by PostgreSQL; inherently durable without explicit checkpoint instrumentation. `maintained`.
 - [Restate](https://github.com/restatedev/restate) - Journal-based durability; `ctx.run` durable steps, built-in KV state, durable timers, idempotency keys, awakeables. Lighter than Temporal. `maintained`.
-- [exactly-once](https://github.com/swarmproof/exactly-once) - Focused idempotency middleware so agent side-effects fire once; narrower than a full durable-execution engine. `maintained`.
+- [exactly-once](https://github.com/swarmproof/exactly-once) - Idempotency middleware for agent side effects. Coverage depends on how the external action is integrated. `maintained`.
 
 **Choosing one:** Temporal for battle-tested scale; DBOS if you already run PostgreSQL; Restate for a light journal-based runtime; Inngest for event-driven serverless flow control; LangGraph for checkpointing native to the agent graph; Cloudflare Agents or Vercel Workflow if you're already on those platforms; exactly-once as a narrow idempotency layer alongside any of them.
 
@@ -157,10 +154,10 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 #### Proactive cost defense
 
-- [LiteLLM](https://github.com/BerriAI/litellm) - Widely used LLM gateway with fail-closed budget caps and RPM/TPM limits; avoid affected releases/tags from [Mar](https://docs.litellm.ai/blog/security-townhall-updates) and [Oct 2026](https://docs.litellm.ai/blog/security-incident-oct-21-2026) supply-chain advisories. `maintained`.
+- [LiteLLM](https://github.com/BerriAI/litellm) - LLM gateway with budget and rate limits. Fail-closed enforcement requires configuration. See affected artifacts in the [Mar](https://docs.litellm.ai/blog/security-townhall-updates) and [Oct 2026](https://docs.litellm.ai/blog/security-incident-oct-21-2026) supply-chain advisories. `maintained`.
 - [costbomb](https://github.com/swarmproof/costbomb) - Denial-of-wallet fuzzing to find runaway-spend inputs and gate CI; complements enforcement gateways. `maintained`.
 
-**Choosing one:** Langfuse for full trace + cost debugging across multi-step agents; Helicone for quick proxy-layer spend tracking; LiteLLM for hard fail-closed budget enforcement (check advisories before adopting or upgrading); costbomb for pre-ship denial-of-wallet stress-testing.
+**Choosing one:** Langfuse for full trace + cost debugging across multi-step agents; Helicone for quick proxy-layer spend tracking; LiteLLM for configurable budget enforcement (review the advisories); costbomb for pre-ship denial-of-wallet stress-testing.
 
 ## Benchmarks
 
@@ -168,13 +165,13 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 - [τ-bench](https://github.com/sierra-research/tau-bench) - Policy adherence + `pass^k` consistency; the most reliability-relevant benchmark (a task completed but policy-violating = fail). `research`.
 - [τ²-bench](https://github.com/sierra-research/tau2-bench) - Dual-control successor to τ-bench (agent and user both act); now ships τ³-bench (banking RAG, full-duplex voice). `research`.
-- [METR HCAST / Time Horizons](https://metr.org) - The longest task an agent finishes 50% of the time — a distinctive reliability-over-time framing. `research`.
+- [METR Time Horizons](https://metr.org/time-horizons/) - Estimates human task duration at a given agent success rate, based on a fitted curve over benchmark tasks. `research`.
 - [CAR-bench](https://arxiv.org/abs/2601.22027) - Measures `pass^k` consistency and limit-awareness (does the agent know what it can't do?); 248 tasks, AgentBeats-integrated. Early. `research`.
-- [LiveMCP-101](https://arxiv.org/abs/2508.15760) - 101 real queries needing coordinated multi-MCP-tool use; frontier models score <60%; identifies 7 failure modes. `research`.
+- [LiveMCP-101](https://arxiv.org/abs/2508.15760) - 101 real queries needing coordinated multi-MCP-tool use; reports benchmark results and seven categories of observed failures. `research`.
 - [LiveMCPBench](https://icip-cas.github.io/LiveMCPBench/) - Navigating a large MCP toolset; note: tasks are relatively simple (~2.7 tool calls avg). `research`.
 - [MCP-SafetyBench](https://arxiv.org/abs/2512.15163) - Safety evaluation of LLMs against real-world MCP servers; bridges benchmarks and security. `research`.
 - [AgentDojo](https://github.com/ethz-spylab/agentdojo) - Prompt-injection attacks + defenses on tool-using agents; 97 tasks / 629 security cases (ETH Zurich, NeurIPS 2024). `research`.
-- [SWE-bench](https://github.com/princeton-nlp/SWE-bench) - Real GitHub bug-fixes; the coding-agent standard (Verified split saturated at the frontier). `research`.
+- [SWE-bench](https://github.com/SWE-bench/SWE-bench) - Real GitHub bug-fixes; the coding-agent standard (Verified split saturated at the frontier). `research`.
 - [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) - Scale AI's multi-file coding benchmark (642 public V2 tasks across Go/Python/JS/TS, including the `HARD-51` subset); complements saturated SWE-bench Verified. `research`.
 - [Terminal-Bench](https://github.com/harbor-framework/terminal-bench) - Versioned CLI tasks in Docker containers with end-state verification via Harbor (e.g., `terminal-bench@2.0`); [paper](https://arxiv.org/abs/2601.11868). `maintained`.
 - [Vending-Bench](https://arxiv.org/abs/2502.15840) - Andon Labs 365-day simulated business benchmark measuring long-horizon operational coherence and behavioral drift. `research`.
@@ -190,8 +187,8 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 *Structured records of real agent failures in the wild.*
 
-- [AI Incident Database (AIID)](https://incidentdatabase.ai) - Responsible AI Collaborative; the canonical public incident corpus (~800–900 incidents). News-sourced; lacks agent activity logs/tooling detail. `maintained`.
-- [OECD AI Incidents & Hazards Monitor](https://oecd.ai/en/incidents) - Policy-oriented incident reports from news monitoring (~5,000–7,000); policy-grade. `maintained`.
+- [AI Incident Database (AIID)](https://incidentdatabase.ai) - Public incident database curated by the Responsible AI Collaborative. News reports may omit agent traces. `maintained`.
+- [OECD AI Incidents & Hazards Monitor](https://oecd.ai/en/incidents) - Incident and hazard reports collected from public news sources for policy analysis. `maintained`.
 - [AIAAIC Repository](https://www.aiaaic.org) - Independent repository of AI, algorithmic & automation incidents and controversies. `maintained`.
 - [MIT AI Risk Repository](https://airisk.mit.edu) - Living risk taxonomy + incident tracking. `research`.
 - [METR Documented AI Agent Incidents](https://metr.org/agent-incidents/) - Corpus of agents acting against user intent, scored on overreach + deception; 44 incidents as of May 2026. `research`.
@@ -202,29 +199,28 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 *The specs — protocol, security top-10s, and telemetry conventions.*
 
-- [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) - Model-to-tool protocol hosted under the Linux Foundation's AAIF (link tracks the latest revision). `maintained`.
+- [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) - Model-to-tool protocol hosted under the Linux Foundation’s AAIF. The link tracks the latest revision. `research`.
 - [Agent2Agent (A2A) Protocol](https://a2a-protocol.org) - Agent-to-agent discovery, delegation, and messaging spec (separate project hosted under Linux Foundation's AAIF); signed Agent Cards. `research`.
-- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/) - First dedicated Top-10 for MCP (token mismanagement, scope creep, tool poisoning, supply chain); still draft/beta. `research`.
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) - Model-layer risks (prompt injection, data poisoning); the de-facto LLM-risk checklist scanners map to. `research`.
+- [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10) - First dedicated Top-10 for MCP (token mismanagement, scope creep, tool poisoning, supply chain); still draft/beta. `research`.
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/) - Model-layer risks (prompt injection, data poisoning); the de-facto LLM-risk checklist scanners map to. `research`.
 - [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) - Autonomous-agent-behavior risks (ASI01–ASI10), finalized Dec 2025. `research`.
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) - Risk-management framework; NIST agent-standards initiative began Feb 2026. Governance-side more than engineering-side. `research`.
 - [CSA AI Controls Matrix (AICM)](https://cloudsecurityalliance.org/artifacts/ai-controls-matrix) - 243 control objectives / 18 domains; maps to ISO 42001 and NIST AI RMF. Compliance/audit-side. `research`.
-- [OpenTelemetry GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) - Spans/metrics for GenAI + MCP; the convention major observability vendors converge on. Development status. `maintained`.
+- [OpenTelemetry GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) - Telemetry conventions for GenAI and MCP operations. The GenAI conventions are in Development status. `research`.
 - [NSA — MCP Security guidance (CSI)](https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf) - Government guidance on securing MCP (site blocks non-browser clients; loads in a browser). `research`.
 
 ## Tooling (MCP quality & ops)
 
 *Quality and reliability tooling for the systems agents depend on.*
 
-- [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Official visual + CLI tester/debugger for MCP servers; CLI mode runs protocol-compliance checks in CI. `maintained`.
+- [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Official visual, terminal, and CLI tools for debugging MCP servers and running targeted smoke checks in CI. `maintained`.
 - [ToolHive](https://github.com/stacklok/toolhive) - Runs and secures MCP servers: container isolation, OIDC/OAuth gateway proxy, access policy, audit logs; local or K8s. `maintained`.
-- [Official MCP Registry](https://github.com/modelcontextprotocol/registry) - Canonical open metadata registry for MCP servers (provenance, discovery); ~9,600 servers, in preview. `maintained`.
-- [mcp-probe](https://github.com/swarmproof/mcp-probe) - Quality suite for MCP servers (contract, legibility, cost, performance). `maintained`.
+- [Official MCP Registry](https://github.com/modelcontextprotocol/registry) - Official metadata registry for MCP server discovery and publisher namespaces. The service is in preview. `maintained`.
 
-**Choosing one:** MCP Inspector for interactive debugging and protocol-compliance checks; ToolHive to run and isolate MCP servers in production; Official MCP Registry for server discovery and provenance; mcp-probe for automated contract, legibility, and cost checks.
+**Choosing one:** MCP Inspector for interactive debugging and CI smoke tests; ToolHive to run and isolate MCP servers in production; Official MCP Registry for server discovery and provenance.
 
 ## Contributing
 
-PRs welcome — see [`CONTRIBUTING.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/CONTRIBUTING.md). Quality bar: **real · reachable · relevant · non-redundant · honestly described.** One line per entry: `[name](url) - honest one-line description. \`tag\`.` Listicles and marketing pages are rejected. Dead links checked weekly via CI; editorial curation refreshed periodically.
+PRs welcome — see [`CONTRIBUTING.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/CONTRIBUTING.md). Quality bar: **real · reachable · relevant · non-redundant · honestly described.** One line per entry: `[name](url) - Honest one-line description. \`tag\`.` Listicles and marketing pages are rejected. Dead links checked weekly via CI; editorial curation refreshed periodically.
 
 **Maintained by [Swarm Proof](https://github.com/swarmproof).**

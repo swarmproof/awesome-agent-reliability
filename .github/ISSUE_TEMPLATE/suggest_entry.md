@@ -7,7 +7,7 @@ labels: enhancement
 **Proposed entry** (one line, following the grammar — see [docs/ARCHITECTURE.md](https://github.com/swarmproof/awesome-agent-reliability/blob/main/docs/ARCHITECTURE.md)):
 
 ```
-- [name](https://canonical-url) - honest one-line description. `tag`.
+- [name](https://canonical-url) - Honest one-line description. `tag`.
 ```
 
 **Which section?** (Foundations / Evaluation / Simulation / Security / Checkpointing / Cost / Benchmarks / Incidents / Standards / Tooling)

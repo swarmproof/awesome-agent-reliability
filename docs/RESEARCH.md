@@ -26,7 +26,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 | Anthropic — *Building Effective Agents* | https://www.anthropic.com/research/building-effective-agents | `research` | The canonical "keep it simple, composable patterns over frameworks" piece (Dec 2024). Frames reliability as an architecture choice, not a bolt-on. Most-cited foundational read in the space. | **KEEP** |
 | Anthropic — *Writing Tools for AI Agents* | https://www.anthropic.com/engineering/writing-tools-for-agents | `research` | Sep 2025. Argues the agent-computer interface (tool design) is where reliability is won or lost. Directly relevant; pairs with the above. | **KEEP** |
 | *Why Do Multi-Agent LLM Systems Fail?* (MAST taxonomy) | https://arxiv.org/abs/2503.13657 · code: https://github.com/multi-agent-systems-failure-taxonomy/MAST · data: https://huggingface.co/datasets/mcemri/MAST-Data | `research` | NeurIPS 2025. 14 failure modes across 3 categories (specification, inter-agent misalignment, task verification) from 200+ traces / 7 frameworks. Reports 41–86.7% failure rates. The single best empirical taxonomy; ships with an annotated dataset. | **KEEP** |
-| Microsoft AI Red Team — *Taxonomy of Failure Modes in Agentic AI Systems* | https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/ | `research` | Originally Apr 2025, updated Jun 2026 with a year of red-teaming. Security-flavored taxonomy (agent compromise, injection, impersonation, flow manipulation, memory poisoning). Complements MAST from the adversarial side. | **KEEP** |
+| Microsoft AI Red Team — *Taxonomy of Failure Modes in Agentic AI Systems* | https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/Taxonomy-of-Failure-Modes-in-Agentic-AI-Systems-v2-0.pdf | `research` | Originally Apr 2025, updated Jun 2026 with a year of red-teaming. Security-flavored taxonomy (agent compromise, injection, impersonation, flow manipulation, memory poisoning). Complements MAST from the adversarial side. | **KEEP** |
 | *Failure Modes in LLM Systems: A System-Level Taxonomy for Reliable AI Applications* | https://arxiv.org/abs/2511.19933 | `research` | Nov 2025. System-level (not just model-level) taxonomy — the right altitude for reliability engineering. | **KEEP** |
 | *Characterizing Faults in Agentic AI: A Taxonomy of Types, Symptoms, and Root Causes* | https://arxiv.org/html/2603.06847v1 | `research` | Mar 2026. Symptom→root-cause mapping; useful for post-mortem writers. Slight overlap with MAST — keep both, note the difference (this one is fault-diagnosis oriented). | **KEEP** |
 | *How Coding Agents Fail Their Users* (20,574 real sessions) | https://arxiv.org/pdf/2605.29442 | `research` | May 2026. Large-scale empirical study of developer–agent misalignment. Concrete, data-driven, domain-specific (coding agents). | **KEEP** |
@@ -66,8 +66,8 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 | tau-bench / τ-bench | https://github.com/sierra-research/tau-bench | `research` | Princeton + Sierra. LLM user-simulator + tool APIs + policy docs; introduced `pass^k` (consistency across repeats) — a reliability metric, not just a capability one. Both a benchmark (§7) and a simulation *framework*. Cross-list. | **KEEP** |
 | τ²-bench | https://github.com/sierra-research/tau2-bench | `research` | 2026 successor: dual-control, voice + knowledge-retrieval domains, 38+ model entries. Cross-lists to §7. | **KEEP** |
 | IntellAgent | https://github.com/plurai-ai/intellagent | `maintained` | Plurai. Builds synthetic test suites from policy graphs; simulates thousands of realistic edge-case conversations to surface hidden failure points. Uses τ-bench as gold standard. Best OSS "simulate to break it" tool found. | **KEEP** |
-| stampede (Swarm Proof) | https://github.com/swarmproof/stampede | `maintained` | Generates realistic + adversarial agent *populations* against your MCP server / API / protocol. Distinct from τ-bench (which simulates *users* against an agent) — stampede simulates *agents* against a *system*. Honest note: earlier-stage than τ-bench; complementary, not a replacement. Already in README. | **KEEP** |
-| mockworld (Swarm Proof) | https://github.com/swarmproof/mockworld | `maintained` | High-fidelity fake services (Stripe/Gmail/exchange) as instant MCP servers for safe agent testing. Fills a real gap: safe *environments*, not just scorers. Already in README. | **KEEP** |
+| stampede (Swarm Proof) | `swarmproof/stampede` *(private until launch)* | `maintained` | Generates realistic + adversarial agent *populations* against your MCP server / API / protocol. Distinct from τ-bench (which simulates *users* against an agent) — stampede simulates *agents* against a *system*. Honest note: earlier-stage than τ-bench; complementary, not a replacement. | **HOLD** *(parked & set private 2026-12-11 until launch)* |
+| mockworld (Swarm Proof) | `swarmproof/mockworld` *(private until launch)* | `maintained` | High-fidelity fake services (Stripe/Gmail/exchange) as instant MCP servers for safe agent testing. Fills a real gap: safe *environments*, not just scorers. | **HOLD** *(parked & set private 2026-12-11 until launch)* |
 | *Mind the Sim2Real Gap in User Simulation for Agentic Tasks* | https://arxiv.org/pdf/2603.11245 | `research` | Mar 2026. Important caveat on user-simulation validity — good "read before you trust your sim" citation. Could live in Foundations or here. | **HOLD** — decide placement; likely a short pointer here. |
 
 **Section verdict:** Clean section. Key editorial call: cross-list τ-bench/τ²-bench between here and Benchmarks with a one-line disambiguation so readers aren't confused about the overlap.
@@ -159,7 +159,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 | *Incident Analysis for AI Agents* | https://arxiv.org/pdf/2508.14231 | `research` | Aug 2025. Argues existing DBs miss agent-specific detail (logs, tools) — the intellectual case for agent-postmortems' existence. Good honest cross-cite. | **KEEP** |
 | *Open Problems in AI Incident Governance* | https://arxiv.org/html/2607.05163 | `research` | Jul 2026. Governance framing; useful pointer. | **HOLD** |
 
-**Section verdict:** This section is the *bridge* to the sibling agent-postmortems repo — and the honesty test. Listing three larger competitors *above* Swarm Proof's own is the exact credibility move the whole list is built on.
+**Section verdict:** Use the generalist databases for broader coverage and the agent-specific collection for structured execution details.
 
 ---
 
@@ -177,7 +177,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 | OpenTelemetry GenAI Semantic Conventions | https://github.com/open-telemetry/semantic-conventions | `maintained` | Emerging standard for agent telemetry (agents, tasks, tools, memory spans). The observability *lingua franca* — Datadog/Honeycomb/New Relic + LangChain/CrewAI/AutoGen converging on it. | **KEEP** |
 | NSA — MCP Security guidance (CSI) | https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf | `research` | Government guidance PDF; authoritative pointer. | **KEEP** |
 | CSA — Agentic MCP Security Best Practices v1 | https://labs.cloudsecurityalliance.org/agentic/agentic-mcp-security-best-practices-v1/ | `research` | Practitioner best-practices. | **HOLD** — verify stability of URL. |
-| mcp-probe (Swarm Proof) | https://github.com/swarmproof/mcp-probe | `maintained` | Quality suite for MCP servers (contract, legibility, cost, performance). **Placement fix:** currently under "Standards" in the README — it's a *tool*, not a standard. Move to a **Tooling / MCP quality** section or Simulation; list the *specs* (MCP, OWASP, OTel) under Standards instead. Already in README (mis-placed). | **KEEP** (relocate) |
+| mcp-probe (Swarm Proof) | `swarmproof/mcp-probe` *(private until launch)* | `maintained` | Quality suite for MCP servers (contract, legibility, cost, performance). **Placement fix:** originally under "Standards" — moved to Tooling. | **HOLD** *(parked & set private 2026-12-11 until launch)* |
 
 **Section verdict:** The current README conflates "standards" (specs) with "tooling for the systems agents depend on." Split them (see ARCHITECTURE.md). Standards = the specs; mcp-probe moves to a tooling section.
 
@@ -193,7 +193,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 
 ## Sources (representative — full URLs inline above)
 - https://arxiv.org/abs/2503.13657 (MAST) · https://github.com/multi-agent-systems-failure-taxonomy/MAST
-- https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/
+- https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/Taxonomy-of-Failure-Modes-in-Agentic-AI-Systems-v2-0.pdf
 - https://www.anthropic.com/research/building-effective-agents · https://www.anthropic.com/engineering/writing-tools-for-agents
 - https://github.com/langchain-ai/agentevals · https://github.com/confident-ai/deepeval · https://github.com/explodinggradients/ragas · https://github.com/Arize-ai/phoenix · https://github.com/langwatch/langwatch
 - https://github.com/plurai-ai/intellagent · https://github.com/sierra-research/tau-bench · https://github.com/sierra-research/tau2-bench
@@ -296,7 +296,7 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 - **Who&When / Galileo Agent Control** — re-judge on adoption.
 - **τ³-bench** — watch for a standalone repo/paper (currently inside tau2-bench).
 - **MCP spec** — next revision cadence; the `/specification` root link self-updates but verify.
-- **agent-postmortems** — verify it stays public (went briefly private mid-July).
+- **agent-postmortems** — verify that the published incident corpus remains accessible.
 - nsa.gov / nist.gov / media.defense.gov / ssrn.com / metr.org block automated checkers (bot policy, not rot) — excluded in `lychee.toml`; verify in a browser each refresh.
 
 ---
@@ -322,3 +322,14 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 ### Upstream submission prep
 
 - **MCPBench** moved out of the active README shortlist. The benchmark remains documented in this survey, and the public repository last recorded a push on 2025-09-03.
+
+
+## 2026-12 full editorial refresh (2026-12-11)
+
+- **Inventory:** reviewed all 86 primary entries across ten sections before changes. HTTP checks returned 200 for 84 URLs, with two automated-client 403s. The Microsoft taxonomy and NSA guidance were corroborated on their publishers’ public sites. The Microsoft entry now links to the official taxonomy PDF, which returned 200. GitHub metadata was checked for all 52 GitHub destinations, including archival status and recent activity. These are source and maintenance checks. They do not certify runtime behavior or adoption.
+- **Archived implementation:** moved Daytona out of the active list. Its linked open-source repository is archived, and its [maintenance notice](https://github.com/daytonaio/daytona) says core development moved to a private codebase. The hosted product is a separate artifact.
+- **Maintenance watch:** agentevals and IntellAgent remain available. Their recent public activity is lower than most maintained entries, and releases and functional changes should be rechecked at the next pass.
+- **Canonical sources:** updated redirected Anthropic, LangSmith, SWE-bench, and OWASP links. Linked METR directly to the [Time Horizons methodology](https://metr.org/time-horizons/).
+- **Claim corrections:** METR uses human task duration and a fitted success curve. [LiteLLM budget enforcement](https://docs.litellm.ai/docs/proxy/budgets) depends on configuration. [MCP Inspector](https://github.com/modelcontextprotocol/inspector/blob/main/docs/cli-smoke-testing.md) provides targeted smoke tests. Removed volatile counts and classified the MCP and OpenTelemetry specifications as research artifacts.
+- **Swarm Proof pre-launch trim (2026-12-11):** removed `stampede`, `mockworld`, and `mcp-probe` from the active list and set those three repositories private until launch (parked as `HOLD` above). Retained `agent-postmortems`, `exactly-once`, and `costbomb`.
+- **Active shortlist:** 82 entries after the Daytona cut and the 3 Swarm Proof pre-launch holds. Historical rows above retain the findings and judgments from their original dates.
