@@ -180,6 +180,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) - EMNLP 2026; 152 everyday tasks on live websites, graded by final-request interception; public leaderboard + traces. `maintained`.
 - [OSWorld](https://github.com/xlang-ai/OSWorld) - Computer-use on a real desktop; hard and un-saturated. `research`.
 - [EC²-Bench (EC2-Bench)](https://arxiv.org/abs/2610.17816) - Measures completion and cloud cost on 128 digital-workspace tasks, with privacy exposure scored on 100. `research`.
+- [PerspectiveGap](https://arxiv.org/abs/2606.08878) - The first benchmark for multi-agent orchestration prompt writing; 110 scenarios score context leaks and omissions per sub-agent. `research`.
 
 **Choosing one:** τ-bench/τ²-bench or CAR-bench for policy adherence and `pass^k` consistency; AgentDojo or MCP-SafetyBench for injection/tool security; SWE-bench Pro or Terminal-Bench for coding/CLI reliability; Vending-Bench or METR Time Horizons for long-horizon coherence; EC²-Bench for cost and privacy.
 
