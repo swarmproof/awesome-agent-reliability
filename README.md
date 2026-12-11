@@ -4,7 +4,7 @@
 <!-- The contents and failure-mode index intentionally link to the same sections.
      format-lint rejects duplicate external entry URLs. -->
 
-> A curated, ruthlessly honest map of the field: papers, tools, benchmarks, incidents, and standards for building agents that don't break.
+> Engineering practices for testing, isolating, recovering, and hardening autonomous AI agents in production.
 
 The agent-reliability space is fragmenting fast — eval tools, sim tools, security scanners, checkpointing, benchmarks — with no canonical map, and a rising tide of SEO listicles pretending to be one. This is the honest map. Entries are included on merit and omitted when weak, **including the maintainer's own tools**, which appear only where they earn it, are labeled like everything else, and are ranked below stronger alternatives where that's the truth. A self-serving awesome-list is worthless; an honest one is authority.
 
@@ -227,4 +227,4 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 PRs welcome — see [`CONTRIBUTING.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/CONTRIBUTING.md). Quality bar: **real · reachable · relevant · non-redundant · honestly described.** One line per entry: `[name](url) - honest one-line description. \`tag\`.` Listicles and marketing pages are rejected. Dead links checked weekly via CI; editorial curation refreshed periodically.
 
-*Part of the [Swarm Proof toolkit](https://github.com/swarmproof).*
+**Maintained by [Swarm Proof](https://github.com/swarmproof).**
