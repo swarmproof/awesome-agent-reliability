@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Awesome Agent Reliability">
+  <rect x="16" y="16" width="106" height="106" rx="26" fill="#2B00D4"/>
+  <rect x="134" y="16" width="106" height="106" rx="26" fill="#2B00D4"/>
+  <rect x="16" y="134" width="106" height="106" rx="26" fill="#2B00D4"/>
+  <rect x="134" y="134" width="106" height="106" rx="26" fill="#00D19A"/>
+  <path d="M160 189L178 207L215 170" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
