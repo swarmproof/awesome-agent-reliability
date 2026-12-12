@@ -51,6 +51,8 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 | repeats side-effects on retry (double charge / email) | [Checkpointing](#checkpointing--recovery)                              | Temporal, Restate, DBOS, exactly-once (idempotency)                                 |
 | blows up spend / denial-of-wallet                     | [Cost](#cost--economics)                                               | LiteLLM (enforcement), Langfuse (observability), costbomb (stress-testing)          |
 | completes the task but violates policy                | [Evaluation](#evaluation), [Benchmarks](#benchmarks)                   | trajectory evaluators, τ-bench (pass^k)                                             |
+| passes offline evals but regresses in rollout         | [Foundations](#foundations), [Evaluation](#evaluation)                 | Shopify Flow (staged rollout and production checks)                                 |
+| produces plausible work without evidence it succeeded | [Foundations](#foundations)                                            | Spotify Honk (independent build and test checks)                                    |
 | gives inconsistent results run-to-run                 | [Benchmarks](#benchmarks), [Simulation](#simulation--stress-testing)   | τ-bench (pass^k), CAR-bench, IntellAgent                                            |
 | crashes or is preempted mid-run                       | [Checkpointing](#checkpointing--recovery)                              | LangGraph, Temporal, DBOS, Inngest                                                  |
 | can't be observed / debugged after the fact           | [Evaluation](#evaluation), [Standards](#standards)                     | Phoenix, Langfuse, Opik, OpenTelemetry GenAI                                        |
@@ -65,6 +67,8 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [How We Built Our Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system) - Production post-mortem of multi-agent failure modes (runaway subagents, endless search) and the prompt/eval fixes. `research`.
 - [Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) - Anthropic's blueprint for agent evals: tasks vs. trials, transcript vs. outcome grading, capability vs. regression suites, and `pass^k`. `research`.
 - [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) - Practitioner guide to error analysis, trace review, and calibrating binary pass/fail LLM judges on real production logs. `research`.
+- [Who Validates the Validators? (EvalGen)](https://arxiv.org/abs/2404.12272) - Studies how evaluation criteria drift and how to align generated graders with human labels. `research`.
+- [Lessons from 12 Evals](https://eugeneyan.com/writing/public-evals) - Eugene Yan compares how tasks, harnesses, graders, and metrics shape public benchmark results. `research`.
 - [The Lethal Trifecta for AI Agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) - Threat model showing why combining private data, untrusted content, and external communication requires architectural isolation. `research`.
 - [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) - Google DeepMind/ETH Zurich design separating control flow from untrusted data via capability tracking rather than text filters. `research`.
 - [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) - Cognition's production case (from building Devin) for single-threaded, context-sharing agents over multi-agent setups. `research`.
@@ -74,6 +78,8 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [Failure Modes in LLM Systems: A System-Level Taxonomy](https://arxiv.org/abs/2511.19933) - System-level (not just model-level) taxonomy — the right altitude for reliability engineering. `research`.
 - [Characterizing Faults in Agentic AI](https://arxiv.org/abs/2603.06847) - Types, symptoms, and root causes; fault-diagnosis oriented, useful for post-mortem writers. `research`.
 - [How Coding Agents Fail Their Users](https://arxiv.org/abs/2605.29442) - Large-scale analysis of developer-agent misalignment across 20,574 real sessions. `research`.
+- [Spotify — Honk Verification Loops](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) - Describes independent build and test checks and a scope judge before a coding agent opens a PR. `research`.
+- [Shopify — Fine-Tuning the Flow Agent](https://shopify.engineering/fine-tuning-agent-shopify-flow) - Reports offline benchmark parity followed by 35% lower workflow activation during a 1% rollout. `research`.
 
 ## Evaluation
 
@@ -150,6 +156,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [DBOS](https://github.com/dbos-inc/dbos-transact-py) - Durable execution backed by PostgreSQL; inherently durable without explicit checkpoint instrumentation. `maintained`.
 - [Restate](https://github.com/restatedev/restate) - Journal-based durability; `ctx.run` durable steps, built-in KV state, durable timers, idempotency keys, awakeables. Lighter than Temporal. `maintained`.
 - [exactly-once](https://github.com/swarmproof/exactly-once) - Idempotency middleware for agent side effects. Coverage depends on how the external action is integrated. `maintained`.
+- [ds4 Release QA Checklist](https://github.com/antirez/ds4/blob/main/QA_BEFORE_RELEASES.md) - Documents manual release checks for agent interruption, cross-release session resume, and continuation after compaction. `research`.
 
 **Choosing one:** Temporal for battle-tested scale; DBOS if you already run PostgreSQL; Restate for a light journal-based runtime; Inngest for event-driven serverless flow control; LangGraph for checkpointing native to the agent graph; Cloudflare Agents or Vercel Workflow if you're already on those platforms; exactly-once as a narrow idempotency layer alongside any of them.
 
