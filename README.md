@@ -63,6 +63,10 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - The canonical case for simple, composable patterns over heavy frameworks; frames reliability as an architecture choice. `research`.
 - [Writing Tools for AI Agents](https://www.anthropic.com/research/writing-tools-for-agents) - Argues the agent-computer (tool) interface is where reliability is won or lost. `research`.
 - [How We Built Our Multi-Agent Research System](https://www.anthropic.com/research/multi-agent-research-system) - Production post-mortem of multi-agent failure modes (runaway subagents, endless search) and the prompt/eval fixes. `research`.
+- [Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) - Anthropic's blueprint for agent evals: tasks vs. trials, transcript vs. outcome grading, capability vs. regression suites, and `pass^k`. `research`.
+- [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) - Practitioner guide to error analysis, trace review, and calibrating binary pass/fail LLM judges on real production logs. `research`.
+- [The Lethal Trifecta for AI Agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) - Threat model showing why combining private data, untrusted content, and external communication requires architectural isolation. `research`.
+- [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) - Google DeepMind/ETH Zurich design separating control flow from untrusted data via capability tracking rather than text filters. `research`.
 - [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) - Cognition's production case (from building Devin) for single-threaded, context-sharing agents over multi-agent setups. `research`.
 - [Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666) - ICML 2026; 12 reliability metrics (consistency, robustness, predictability, safety); finds reliability lags accuracy on GAIA. `research`.
 - [Why Do Multi-Agent LLM Systems Fail? (MAST)](https://arxiv.org/abs/2503.13657) - NeurIPS 2025; 14 empirical failure modes across 3 categories from 1,600+ traces / 7 frameworks. Ships a [dataset](https://huggingface.co/datasets/mcemri/MAST-Data) and [code](https://github.com/multi-agent-systems-failure-taxonomy/MAST). `research`.
@@ -79,6 +83,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [DeepEval](https://github.com/confident-ai/deepeval) - Pytest-style LLM evaluation; 30+ metrics incl. tool-call accuracy and task completion (OSS core; Confident AI is the paid platform). `maintained`.
 - [Opik](https://github.com/comet-ml/opik) - Eval + tracing for agentic workflows; LLM-as-judge metrics, self-hostable (Comet is the paid cloud). Overlaps Phoenix. `maintained`.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Self-hostable observability + eval on OpenTelemetry; 50+ evaluators over the full agent reasoning loop (ELv2 source-available). `maintained`.
+- [Pydantic Evals](https://github.com/pydantic/pydantic-ai/tree/main/pydantic_evals) - Code-first, type-safe Python eval framework for agent trajectories and tool calls with OpenTelemetry integration. `maintained`.
 - [agentevals](https://github.com/langchain-ai/agentevals) - Open evaluators for agent trajectories; trajectory match (strict/unordered/subset/superset) + LLM-as-judge. LangGraph-ecosystem helper. `maintained`.
 - [LangWatch](https://github.com/langwatch/langwatch) - OSS-core eval + monitoring with UI-driven eval building for non-engineers (commercial cloud tier). `maintained`.
 - [Hurdle](https://github.com/togethercomputer/hurdle) - Compares Claude Code and Codex across repeated product tasks with trace scoring; API guards require Together's sandbox. `maintained`.
@@ -87,7 +92,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 
 For YAML-based evals in CI, see promptfoo in Security.
 
-**Choosing one:** Inspect AI or DeepEval for a code-first harness you wire into CI; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
+**Choosing one:** Inspect AI, DeepEval, or Pydantic Evals for a code-first harness you wire into CI; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
 
 ## Simulation & stress-testing
 
@@ -116,6 +121,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [garak](https://github.com/NVIDIA/garak) - NVIDIA's LLM vulnerability scanner; 37+ probe modules (encoding attacks, GCG suffixes, package hallucination, prompt injection). `maintained`.
 - [PyRIT](https://github.com/microsoft/PyRIT) - Microsoft AI Red Team toolkit; multi-turn orchestrated attacks (Crescendo, TAP, Skeleton Key), multimodal *(moved from the archived Azure/PyRIT)*. `maintained`.
 - [ContextForge MCP Gateway](https://github.com/IBM/mcp-context-forge) - IBM gateway/proxy in front of MCP/A2A/REST; centralized auth + plugin-based guardrails (PII, policy), FIPS/STIG hardening. `maintained`.
+- [agentgateway](https://github.com/agentgateway/agentgateway) - Linux Foundation AAIF proxy/gateway for MCP and A2A security, traffic governance, and telemetry across multi-agent systems. `maintained`.
 - [LlamaFirewall](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) - Meta's agent guardrail: PromptGuard 2 injection filter, AlignmentCheck reasoning auditor, CodeShield; Llama license. `maintained`.
 - [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - NVIDIA's programmable rails (Colang) for safety, topic, and jailbreak checks; dialogue-centric more than agent-trajectory. `maintained`.
 - [Guardrails AI](https://github.com/guardrails-ai/guardrails) - Input/output validation with a hub of reusable validators (PII, toxicity, structure); a validation layer, not red-teaming. `maintained`.
@@ -125,8 +131,9 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 - [E2B](https://github.com/e2b-dev/E2B) - Firecracker microVMs isolating kernel and filesystem with configurable network access; OSS + managed cloud. `maintained`.
 - [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) - Linux Foundation AAIF multi-runtime sandbox (Docker/Kubernetes: gVisor, Kata, Firecracker); Docker defaults to host networking unless configured. `maintained`.
+- [Pydantic Monty](https://github.com/pydantic/monty) - Rust-written isolated Python bytecode VM for running a restricted subset of AI-generated code without container or VM overhead. `maintained`.
 
-**Choosing one:** garak or PyRIT for pre-ship red-teaming; LlamaFirewall, NeMo Guardrails, or Guardrails AI for per-app runtime filtering; ContextForge or Agent Governance Toolkit for a centralized policy gateway; E2B for Firecracker microVMs or OpenSandbox for self-hosted isolation (configure the runtime and network mode); AgentDojo to benchmark injection robustness.
+**Choosing one:** garak or PyRIT for pre-ship red-teaming; LlamaFirewall, NeMo Guardrails, or Guardrails AI for per-app runtime filtering; ContextForge, agentgateway, or Agent Governance Toolkit for a centralized policy gateway; E2B for Firecracker microVMs, OpenSandbox for self-hosted multi-runtime isolation (configure runtime and network mode), or Pydantic Monty for lightweight Python-only sandboxing; AgentDojo to benchmark injection robustness.
 
 ## Checkpointing & recovery
 
@@ -155,9 +162,10 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 #### Proactive cost defense
 
 - [LiteLLM](https://github.com/BerriAI/litellm) - LLM gateway with budget and rate limits. Fail-closed enforcement requires configuration. See affected artifacts in the [Mar](https://docs.litellm.ai/blog/security-townhall-updates) and [Oct 2026](https://docs.litellm.ai/blog/security-incident-oct-21-2026) supply-chain advisories. `maintained`.
+- [Bifrost](https://github.com/maximhq/bifrost) - High-performance Apache-2.0 LLM and MCP gateway with virtual keys, budget controls, rate limits, and provider failover. `maintained`.
 - [costbomb](https://github.com/swarmproof/costbomb) - Denial-of-wallet fuzzing to find runaway-spend inputs and gate CI; complements enforcement gateways. `maintained`.
 
-**Choosing one:** Langfuse for full trace + cost debugging across multi-step agents; Helicone for quick proxy-layer spend tracking; LiteLLM for configurable budget enforcement (review the advisories); costbomb for pre-ship denial-of-wallet stress-testing.
+**Choosing one:** Langfuse for full trace + cost debugging across multi-step agents; Helicone for quick proxy-layer spend tracking; Bifrost or LiteLLM for configurable gateway budget enforcement (review LiteLLM advisories); costbomb for pre-ship denial-of-wallet stress-testing.
 
 ## Benchmarks
 
