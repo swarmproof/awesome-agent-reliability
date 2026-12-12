@@ -80,6 +80,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 *Tools that **score** an agent's outputs and trajectory. (Eval scores a run; [Simulation](#simulation--stress-testing) generates the runs.)*
 
 - [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) - UK AI Security Institute's eval framework: agent scaffolds, tool use, multi-turn, model-graded scoring — a full harness, not just metrics. `maintained`.
+- [Inspect Hawk](https://github.com/METR/hawk) - Runs Inspect AI evaluations at scale for METR, with isolated workers and centralized results. Deploys on AWS and Kubernetes. `maintained`.
 - [DeepEval](https://github.com/confident-ai/deepeval) - Pytest-style LLM evaluation; 30+ metrics incl. tool-call accuracy and task completion (OSS core; Confident AI is the paid platform). `maintained`.
 - [Opik](https://github.com/comet-ml/opik) - Eval + tracing for agentic workflows; LLM-as-judge metrics, self-hostable (Comet is the paid cloud). Overlaps Phoenix. `maintained`.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Self-hostable observability + eval on OpenTelemetry; 50+ evaluators over the full agent reasoning loop (ELv2 source-available). `maintained`.
@@ -92,7 +93,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 
 For YAML-based evals in CI, see promptfoo in Security.
 
-**Choosing one:** Inspect AI, DeepEval, or Pydantic Evals for a code-first harness you wire into CI; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
+**Choosing one:** Inspect AI, DeepEval, or Pydantic Evals for code-first evals in CI; Inspect Hawk for running Inspect on AWS; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
 
 ## Simulation & stress-testing
 
@@ -101,10 +102,12 @@ For YAML-based evals in CI, see promptfoo in Security.
 - [IntellAgent](https://github.com/plurai-ai/intellagent) - Builds synthetic test suites from policy graphs; simulates thousands of realistic edge-case conversations to surface hidden failures. `maintained`.
 - [tau2-faults](https://github.com/ankitgoelcmu/tau2-faults) - Injects tool faults into τ²-bench and checks replayed state against live state on airline and retail tasks. `maintained`.
 - [Strands Evals](https://github.com/strands-agents/evals) - Agent eval SDK with adaptive simulated users (ActorSimulator) + deterministic fault injection (ChaosPlugin: timeouts, corruption). Early. `maintained`.
+- [NVIDIA AIPerf](https://github.com/ai-dynamo/aiperf) - Replays multi-turn traffic traces to measure inference serving performance and tail latency. `maintained`.
+- [Stripe Forge](https://github.com/stripe/forge) - Simulates requirements discovery with a role-playing developer and grades resulting code. Early, with 69 Stripe integration cases. `maintained`.
 
 For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benchmarks.
 
-**Choosing one:** IntellAgent for synthetic policy-graph user conversations; τ-bench/τ²-bench (or tau2-faults) for standardized multi-turn benchmarks; Strands Evals for fault injection in Python.
+**Choosing one:** IntellAgent for synthetic policy-graph user conversations; τ-bench/τ²-bench (or tau2-faults) for standardized multi-turn benchmarks; Strands Evals for fault injection in Python; AIPerf for inference load replay; Stripe Forge for simulated Stripe integration requirements.
 
 ## Security
 
