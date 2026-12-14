@@ -346,3 +346,6 @@ A recurring **CUT** class this cycle: the field is drowning in "Top N AI Agent E
 - **Who Validates the Validators? — KEEP (Foundations):** Shreya Shankar and coauthors study criteria drift and use human grades to compare generated evaluators. This complements the existing guide to deriving evals from observed failures.
 - **Lessons from 12 Evals — KEEP (Foundations):** Eugene Yan compares public evaluations by tasks, harnesses, graders, and metrics to show what their scores do and do not support.
 - **Failure-mode index:** added separate routes for rollout regressions after offline evals pass and for agent work that lacks verification evidence.
+
+- **NVIDIA SkillEvaluator — KEEP (Evaluation, 2026-12-14):** Apache-2.0 (4.96k★, active). Distinct three-tier target: evaluates agent skill/plugin folders via static security and harness-loading checks, semantic overlap detection, and live sandbox trials measuring skill lift and token cost. Experimental and skill-specific; pair with a general eval harness.
+- **MLflow GenAI & TruLens — HOLD (2026-12-14):** Re-checked during the 16-framework eval comparison. MLflow GenAI adds self-hosted trace-to-dataset and judge-alignment calibration (still broad platform scope); TruLens (`truera/trulens`, 3.7k★, MIT) remains primarily RAG-triad feedback functions overlapping DeepEval/Phoenix/Opik.
