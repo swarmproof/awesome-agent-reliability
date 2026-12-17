@@ -96,6 +96,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [agentevals](https://github.com/langchain-ai/agentevals) - Open evaluators for agent trajectories; trajectory match (strict/unordered/subset/superset) + LLM-as-judge. LangGraph-ecosystem helper. `maintained`.
 - [LangWatch](https://github.com/langwatch/langwatch) - OSS-core eval + monitoring with UI-driven eval building for non-engineers (commercial cloud tier). `maintained`.
 - [Hurdle](https://github.com/togethercomputer/hurdle) - Compares Claude Code and Codex across repeated product tasks with trace scoring; API guards require Together's sandbox. `maintained`.
+- [agentest](https://github.com/srpadmanabhuni/agentest) - Deterministic offline checks on recorded agent traces (wrong tool args, skipped approvals); no LLM judge; no-evidence checks report n/a. `maintained`.
 - [LangSmith](https://www.langchain.com/langsmith/observability) - Framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
 - [Braintrust](https://www.braintrust.dev) - Eval + prompt-iteration platform; the common paid choice once teams outgrow local testing. `commercial`.
 
