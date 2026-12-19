@@ -96,13 +96,14 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [agentevals](https://github.com/langchain-ai/agentevals) - Open evaluators for agent trajectories; trajectory match (strict/unordered/subset/superset) + LLM-as-judge. LangGraph-ecosystem helper. `maintained`.
 - [LangWatch](https://github.com/langwatch/langwatch) - OSS-core eval + monitoring with UI-driven eval building for non-engineers (commercial cloud tier). `maintained`.
 - [Hurdle](https://github.com/togethercomputer/hurdle) - Compares Claude Code and Codex across repeated product tasks with trace scoring; API guards require Together's sandbox. `maintained`.
+- [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) - Multi-tier evaluator for agent skills and plugins: static security/loading checks, overlap detection, and live sandbox lift/cost trials. Experimental; skill-specific. `maintained`.
 - [agentest](https://github.com/srpadmanabhuni/agentest) - Deterministic offline checks on recorded agent traces (wrong tool args, skipped approvals); no LLM judge; no-evidence checks report n/a. `maintained`.
 - [LangSmith](https://www.langchain.com/langsmith/observability) - Framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
 - [Braintrust](https://www.braintrust.dev) - Eval + prompt-iteration platform; the common paid choice once teams outgrow local testing. `commercial`.
 
 For YAML-based evals in CI, see promptfoo in Security.
 
-**Choosing one:** Inspect AI, DeepEval, or Pydantic Evals for code-first evals in CI; Inspect Hawk for running Inspect on AWS; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
+**Choosing one:** Inspect AI, DeepEval, or Pydantic Evals for code-first evals in CI; Inspect Hawk for running Inspect on AWS; NVIDIA SkillEvaluator when evaluating agent skill folders; Phoenix or Opik when you want tracing and eval together, self-hosted; promptfoo for YAML/CLI eval gates; LangSmith or Braintrust for a managed platform.
 
 ## Simulation & stress-testing
 
