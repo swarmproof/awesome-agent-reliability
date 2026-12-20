@@ -160,6 +160,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [DBOS](https://github.com/dbos-inc/dbos-transact-py) - Durable execution backed by PostgreSQL; inherently durable without explicit checkpoint instrumentation. `maintained`.
 - [Restate](https://github.com/restatedev/restate) - Journal-based durability; `ctx.run` durable steps, built-in KV state, durable timers, idempotency keys, awakeables. Lighter than Temporal. `maintained`.
 - [exactly-once](https://github.com/swarmproof/exactly-once) - Idempotency middleware for agent side effects. Coverage depends on how the external action is integrated. `maintained`.
+- [BrapAI](https://github.com/BrapAi/brapai) - Alpha Python runtime that records checkpoints in SQLite and flags uncertain tool calls for operator review. `maintained`.
 - [ds4 Release QA Checklist](https://github.com/antirez/ds4/blob/main/QA_BEFORE_RELEASES.md) - Documents manual release checks for agent interruption, cross-release session resume, and continuation after compaction. `research`.
 
 **Choosing one:** Temporal for battle-tested scale; DBOS if you already run PostgreSQL; Restate for a light journal-based runtime; Inngest for event-driven serverless flow control; LangGraph for checkpointing native to the agent graph; Cloudflare Agents or Vercel Workflow if you're already on those platforms; exactly-once as a narrow idempotency layer alongside any of them.
