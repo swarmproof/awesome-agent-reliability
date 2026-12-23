@@ -247,4 +247,4 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 PRs welcome — see [`CONTRIBUTING.md`](https://github.com/swarmproof/awesome-agent-reliability/blob/main/CONTRIBUTING.md). Quality bar: **real · reachable · relevant · non-redundant · honestly described.** One line per entry: `[name](url) - Honest one-line description. \`tag\`.` Listicles and marketing pages are rejected. Dead links checked weekly via CI; editorial curation refreshed periodically.
 
-**Maintained by [Swarm Proof](https://github.com/swarmproof).**
+**Maintained by [Swarm Proof](https://swarm-proof.com/) ([GitHub organization](https://github.com/swarmproof)).**
