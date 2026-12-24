@@ -204,6 +204,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [EC²-Bench (EC2-Bench)](https://arxiv.org/abs/2610.17816) - Measures completion and cloud cost on 128 digital-workspace tasks, with privacy exposure scored on 100. `research`.
 - [AgentLeak](https://github.com/Privatris/AgentLeak) - Benchmarks multi-agent privacy leakage in outputs and internal channels; empirical coverage varies by channel. `research`.
 - [PerspectiveGap](https://arxiv.org/abs/2606.08878) - Benchmark for multi-agent orchestration prompt writing; 110 scenarios score context leaks and omissions per sub-agent. `research`.
+- [support-bot-tests](https://github.com/botlookout/support-bot-tests) - 40 questions for customer-support agents with pass/fail rules and a scorecard script; only handoff replies are auto-graded. `research`.
 
 **Choosing one:** τ-bench/τ²-bench or CAR-bench for policy adherence and `pass^k` consistency; AgentDojo or MCP-SafetyBench for injection/tool security; SWE-bench Pro or Terminal-Bench for coding/CLI reliability; Vending-Bench or METR Time Horizons for long-horizon coherence; EC²-Bench for cost and privacy.
 
