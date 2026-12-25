@@ -98,6 +98,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 - [Hurdle](https://github.com/togethercomputer/hurdle) - Compares Claude Code and Codex across repeated product tasks with trace scoring; API guards require Together's sandbox. `maintained`.
 - [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) - Multi-tier evaluator for agent skills and plugins: static security/loading checks, overlap detection, and live sandbox lift/cost trials. Experimental; skill-specific. `maintained`.
 - [agentest](https://github.com/srpadmanabhuni/agentest) - Deterministic offline checks on recorded agent traces (wrong tool args, skipped approvals); no LLM judge; no-evidence checks report n/a. `maintained`.
+- [AgentClash](https://github.com/agentclash/agentclash) - Runs models and harnesses on the same sandboxed task, with a baseline-vs-candidate CI gate. Needs its hosted API or a self-hosted stack. `maintained`.
 - [LangSmith](https://www.langchain.com/langsmith/observability) - Framework-native trajectory eval for LangChain/LangGraph users; closed platform. `commercial`.
 - [Braintrust](https://www.braintrust.dev) - Eval + prompt-iteration platform; the common paid choice once teams outgrow local testing. `commercial`.
 
