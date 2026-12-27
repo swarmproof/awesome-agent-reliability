@@ -177,6 +177,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 
 - [LiteLLM](https://github.com/BerriAI/litellm) - LLM gateway with budget and rate limits. Fail-closed enforcement requires configuration. See affected artifacts in the [Mar](https://docs.litellm.ai/blog/security-townhall-updates) and [Oct 2026](https://docs.litellm.ai/blog/security-incident-oct-21-2026) supply-chain advisories. `maintained`.
 - [Bifrost](https://github.com/maximhq/bifrost) - High-performance Apache-2.0 LLM and MCP gateway with virtual keys, budget controls, rate limits, and provider failover. `maintained`.
+- [Kaeso](https://github.com/logicplanes/kaeso) - Self-hosted MIT AI gateway with hard or soft budgets per organization, project, member, or key. `maintained`.
 - [costbomb](https://github.com/swarmproof/costbomb) - Denial-of-wallet fuzzing to find runaway-spend inputs and gate CI; complements enforcement gateways. `maintained`.
 
 **Choosing one:** Langfuse for full trace + cost debugging across multi-step agents; Helicone for quick proxy-layer spend tracking; Bifrost or LiteLLM for configurable gateway budget enforcement (review LiteLLM advisories); costbomb for pre-ship denial-of-wallet stress-testing.
