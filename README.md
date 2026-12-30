@@ -50,7 +50,7 @@ Debugging a specific failure? Jump to the sections and tools that address it —
 | loops forever / never terminates                      | [Cost](#cost--economics), [Checkpointing](#checkpointing--recovery)    | LiteLLM (budget caps), costbomb (stress-testing), step limits in LangGraph/Temporal |
 | is vulnerable to prompt injection or tool poisoning   | [Security](#security)                                                  | Snyk Agent Scan, garak, PyRIT, LlamaFirewall, AgentDojo                             |
 | executes untrusted code or escapes its workspace      | [Security](#security), [Tooling](#tooling-mcp-quality--ops)            | E2B, OpenSandbox, ToolHive                                                          |
-| repeats side-effects on retry (double charge / email) | [Checkpointing](#checkpointing--recovery)                              | Temporal, Restate, DBOS, exactly-once (idempotency)                                 |
+| repeats side-effects on retry (double charge / email) | [Checkpointing](#checkpointing--recovery)                              | Temporal, Restate, DBOS, exactly-once (idempotency), Payment Replay Check (offline) |
 | blows up spend / denial-of-wallet                     | [Cost](#cost--economics)                                               | LiteLLM (enforcement), Langfuse (observability), costbomb (stress-testing)          |
 | completes the task but violates policy                | [Evaluation](#evaluation), [Benchmarks](#benchmarks)                   | trajectory evaluators, τ-bench (pass^k)                                             |
 | passes offline evals but regresses in rollout         | [Foundations](#foundations), [Evaluation](#evaluation)                 | Shopify Flow (staged rollout and production checks)                                 |
@@ -160,6 +160,7 @@ For standardized tasks and policy adherence, see τ-bench and τ²-bench in Benc
 - [DBOS](https://github.com/dbos-inc/dbos-transact-py) - Durable execution backed by PostgreSQL; inherently durable without explicit checkpoint instrumentation. `maintained`.
 - [Restate](https://github.com/restatedev/restate) - Journal-based durability; `ctx.run` durable steps, built-in KV state, durable timers, idempotency keys, awakeables. Lighter than Temporal. `maintained`.
 - [exactly-once](https://github.com/swarmproof/exactly-once) - Idempotency middleware for agent side effects. Coverage depends on how the external action is integrated. `maintained`.
+- [Payment Replay Check](https://github.com/sunny-chokshi/payment-replay-check) - Checks synthetic retry traces for missing or distinct receipt IDs without verifying settlement. `maintained`.
 - [ds4 Release QA Checklist](https://github.com/antirez/ds4/blob/main/QA_BEFORE_RELEASES.md) - Documents manual release checks for agent interruption, cross-release session resume, and continuation after compaction. `research`.
 
 **Choosing one:** Temporal for battle-tested scale; DBOS if you already run PostgreSQL; Restate for a light journal-based runtime; Inngest for event-driven serverless flow control; LangGraph for checkpointing native to the agent graph; Cloudflare Agents or Vercel Workflow if you're already on those platforms; exactly-once as a narrow idempotency layer alongside any of them.
